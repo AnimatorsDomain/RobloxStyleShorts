@@ -1,0 +1,29 @@
+# Generated media & build outputs
+outputs/
+assets/expressions/
+assets/vault/
+
+# Python caches & virtualenvs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Blender files & backups
+*.blend
+*.blend1
+*.blend2
+*.blend@
+
+# Local secrets & environment
+.env
+.env.*
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.ipynb_checkpoints/

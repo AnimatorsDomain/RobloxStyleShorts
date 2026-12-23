@@ -1,0 +1,7 @@
+# Host Python dependencies
+Pillow>=10.0.0
+
+# Optional / system dependencies (not installed via pip here):
+# - ffmpeg / ffprobe (system package: apt install ffmpeg) for audio conversion & MP4 export
+# - Blender 5.3.1 (system binary) for 3D scene rendering
+# - numpy (optional; bundled inside Blender Python for fallback image ops)

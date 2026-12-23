@@ -1,0 +1,606 @@
+{
+  "title": "The $10,000,000 Vault",
+  "fps": 30,
+  "resolution": [1080, 1920],
+  "narrator": {
+    "voice_id": "21m00Tcm4TlvDq8ikWAM",
+    "caption_color": [255, 255, 255]
+  },
+  "characters": {
+    "leo": {
+      "name": "Leo",
+      "role": "normal",
+      "outfit": "hoodie",
+      "voice_id": "pNInz6obpgDQGcFmaJgB",
+      "caption_color": [110, 255, 150],
+      "skin_color": [0.96, 0.80, 0.64],
+      "shirt_color": [0.09, 0.64, 0.36],
+      "pants_color": [0.16, 0.21, 0.28],
+      "hair_color": [0.28, 0.17, 0.09],
+      "shoe_color": [0.10, 0.12, 0.16],
+      "accent_color": [0.92, 0.94, 0.96]
+    },
+    "max": {
+      "name": "Max",
+      "role": "slightly_dumb",
+      "outfit": "tshirt",
+      "voice_id": "TxGEqnHWrfWFTfGW9XjX",
+      "caption_color": [115, 200, 255],
+      "skin_color": [0.93, 0.75, 0.58],
+      "shirt_color": [0.14, 0.39, 0.88],
+      "pants_color": [0.19, 0.20, 0.23],
+      "hair_color": [0.10, 0.09, 0.11],
+      "shoe_color": [0.12, 0.32, 0.72],
+      "accent_color": [0.90, 0.93, 0.98]
+    },
+    "kevin": {
+      "name": "Kevin",
+      "role": "dimwit",
+      "outfit": "tshirt_cap",
+      "voice_id": "VR6AewLTigWG4xSOukaG",
+      "caption_color": [255, 195, 85],
+      "skin_color": [0.97, 0.82, 0.66],
+      "shirt_color": [0.96, 0.43, 0.08],
+      "pants_color": [0.19, 0.33, 0.56],
+      "hair_color": [0.36, 0.22, 0.10],
+      "cap_color": [0.88, 0.11, 0.13],
+      "shoe_color": [0.96, 0.79, 0.11],
+      "accent_color": [0.98, 0.88, 0.22]
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "speaker": "narrator",
+      "line": "Ten million dollars. One rule. Don't touch the red button.",
+      "duration_sec": 2.2,
+      "camera": "wide",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": 0.18,
+          "pose": "wave",
+          "expression": "dumb"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.0,
+          "pose": "point",
+          "expression": "neutral"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.22,
+          "pose": "celebrate",
+          "expression": "smug"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.45,
+          "character": "kevin",
+          "pose": "wave",
+          "expression": "laugh",
+          "cue": "pop_jump"
+        },
+        {
+          "time_offset": 1.35,
+          "character": "leo",
+          "pose": "point",
+          "expression": "angry",
+          "cue": "lean_in"
+        }
+      ],
+      "sfx": [
+        { "name": "whoosh", "time_offset": 0.0, "volume": 0.45 },
+        { "name": "cash_chime", "time_offset": 0.22, "volume": 0.65 },
+        { "name": "bass_drop", "time_offset": 1.35, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "shot_02",
+      "speaker": "leo",
+      "line": "We beat the lasers. Nobody breathe near that pedestal.",
+      "duration_sec": 1.9,
+      "camera": "closeup_leo",
+      "camera_target": "leo",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.28,
+          "pose": "idle",
+          "expression": "neutral"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": -0.12,
+          "pose": "facepalm",
+          "expression": "deadpan"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.25,
+          "pose": "idle",
+          "expression": "smug"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.85,
+          "character": "leo",
+          "pose": "point",
+          "expression": "angry",
+          "cue": "lean_in"
+        }
+      ],
+      "sfx": [
+        { "name": "whoosh", "time_offset": 0.0, "volume": 0.40 },
+        { "name": "pop", "time_offset": 0.85, "volume": 0.45 }
+      ]
+    },
+    {
+      "id": "shot_03",
+      "speaker": "max",
+      "line": "Relax, genius. I memorized the entire vault manual.",
+      "duration_sec": 1.8,
+      "camera": "closeup_max",
+      "camera_target": "max",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": 0.24,
+          "pose": "idle",
+          "expression": "dumb"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.24,
+          "pose": "idle",
+          "expression": "deadpan"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.18,
+          "pose": "think",
+          "expression": "smug"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 1.05,
+          "character": "max",
+          "pose": "shrug",
+          "expression": "wink",
+          "cue": "pop_jump"
+        }
+      ],
+      "sfx": [
+        { "name": "whoosh", "time_offset": 0.0, "volume": 0.38 },
+        { "name": "ding", "time_offset": 1.05, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "shot_04",
+      "speaker": "leo",
+      "line": "Max, you're literally holding it upside down.",
+      "duration_sec": 1.7,
+      "camera": "two_shot",
+      "camera_target": "max",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": 0.30,
+          "pose": "idle",
+          "expression": "confused"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.28,
+          "pose": "facepalm",
+          "expression": "deadpan"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.30,
+          "pose": "think",
+          "expression": "confused"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.60,
+          "character": "max",
+          "expression": "dumb",
+          "cue": "shake"
+        }
+      ],
+      "sfx": [
+        { "name": "boing", "time_offset": 0.55, "volume": 0.58 }
+      ]
+    },
+    {
+      "id": "shot_05",
+      "speaker": "kevin",
+      "line": "Guys, good news! The giant cherry says NO!",
+      "duration_sec": 1.8,
+      "camera": "closeup_kevin",
+      "camera_target": "kevin",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.45,
+          "pose": "point",
+          "expression": "evil_grin"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": -0.30,
+          "pose": "idle",
+          "expression": "neutral"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.25,
+          "pose": "idle",
+          "expression": "smug"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.90,
+          "character": "kevin",
+          "pose": "wave",
+          "expression": "laugh",
+          "cue": "pop_jump"
+        },
+        {
+          "time_offset": 1.15,
+          "character": "leo",
+          "expression": "shock"
+        }
+      ],
+      "sfx": [
+        { "name": "whoosh", "time_offset": 0.0, "volume": 0.40 },
+        { "name": "pop", "time_offset": 0.90, "volume": 0.55 }
+      ]
+    },
+    {
+      "id": "shot_06",
+      "speaker": "leo",
+      "line": "Kevin! Step away from that button now.",
+      "duration_sec": 1.6,
+      "camera": "dramatic_zoom",
+      "camera_target": "leo",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.50,
+          "pose": "idle",
+          "expression": "wink"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": -0.22,
+          "pose": "point",
+          "expression": "angry"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.25,
+          "pose": "idle",
+          "expression": "confused"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.25,
+          "character": "leo",
+          "pose": "shock_arms_up",
+          "expression": "angry",
+          "cue": "lean_in"
+        }
+      ],
+      "sfx": [
+        { "name": "bass_drop", "time_offset": 0.0, "volume": 0.72 }
+      ]
+    },
+    {
+      "id": "shot_07",
+      "speaker": "max",
+      "line": "Wait, reverse psychology! It probably dispenses cash!",
+      "duration_sec": 1.8,
+      "camera": "closeup_max",
+      "camera_target": "max",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.45,
+          "pose": "think",
+          "expression": "dumb"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.24,
+          "pose": "facepalm",
+          "expression": "deadpan"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.24,
+          "pose": "shrug",
+          "expression": "evil_grin"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.55,
+          "character": "max",
+          "pose": "celebrate",
+          "expression": "wink",
+          "cue": "pop_jump"
+        }
+      ],
+      "sfx": [
+        { "name": "pop", "time_offset": 0.55, "volume": 0.45 },
+        { "name": "cash_chime", "time_offset": 0.92, "volume": 0.58 }
+      ]
+    },
+    {
+      "id": "shot_08",
+      "speaker": "kevin",
+      "line": "Ooh, free vending machine! Watch this!",
+      "duration_sec": 1.5,
+      "camera": "closeup_kevin",
+      "camera_target": "kevin",
+      "characters": {
+        "kevin": {
+          "position": [-1.28, 0.22, 0.0],
+          "rotation_z": -0.60,
+          "pose": "point",
+          "expression": "laugh"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": -0.32,
+          "pose": "shock_arms_up",
+          "expression": "shock"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.30,
+          "pose": "idle",
+          "expression": "evil_grin"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.85,
+          "character": "kevin",
+          "pose": "point",
+          "expression": "mindblown",
+          "cue": "lean_in"
+        }
+      ],
+      "sfx": [
+        { "name": "boing", "time_offset": 0.22, "volume": 0.48 },
+        { "name": "button_click", "time_offset": 1.18, "volume": 0.95 }
+      ]
+    },
+    {
+      "id": "shot_09",
+      "speaker": "narrator",
+      "line": "That was not a vending machine. It shredded the prize.",
+      "duration_sec": 2.0,
+      "camera": "dutch_panic",
+      "camera_target": "kevin",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.22,
+          "pose": "hands_on_head",
+          "expression": "mindblown"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.0,
+          "pose": "hands_on_head",
+          "expression": "shock"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.18,
+          "pose": "shock_arms_up",
+          "expression": "shock"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.08,
+          "character": "kevin",
+          "expression": "mindblown",
+          "cue": "shake"
+        },
+        {
+          "time_offset": 0.15,
+          "character": "max",
+          "pose": "shock_arms_up",
+          "expression": "mindblown",
+          "cue": "pop_jump"
+        },
+        {
+          "time_offset": 1.05,
+          "character": "leo",
+          "pose": "hands_on_head",
+          "expression": "cry",
+          "cue": "shake"
+        }
+      ],
+      "sfx": [
+        { "name": "alarm_buzz", "time_offset": 0.0, "volume": 0.85 },
+        { "name": "vine_boom", "time_offset": 1.02, "volume": 0.82 }
+      ]
+    },
+    {
+      "id": "shot_10",
+      "speaker": "max",
+      "line": "Wait—maybe if we press it twice, it un-shreds?",
+      "duration_sec": 1.8,
+      "camera": "two_shot",
+      "camera_target": "max",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": -0.35,
+          "pose": "idle",
+          "expression": "dumb"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.28,
+          "pose": "facepalm",
+          "expression": "deadpan"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.22,
+          "pose": "shrug",
+          "expression": "dumb"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.85,
+          "character": "max",
+          "expression": "smug",
+          "cue": "lean_in"
+        },
+        {
+          "time_offset": 1.10,
+          "character": "leo",
+          "expression": "angry"
+        }
+      ],
+      "sfx": [
+        { "name": "whoosh", "time_offset": 0.0, "volume": 0.42 },
+        { "name": "pop", "time_offset": 0.85, "volume": 0.42 }
+      ]
+    },
+    {
+      "id": "shot_11",
+      "speaker": "kevin",
+      "line": "Too late, I hit it forty times. Free confetti!",
+      "duration_sec": 2.0,
+      "camera": "wide",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": 0.16,
+          "pose": "hold_cash",
+          "expression": "laugh"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.0,
+          "pose": "facepalm",
+          "expression": "cry"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.20,
+          "pose": "shock_arms_up",
+          "expression": "mindblown"
+        }
+      },
+      "action_cues": [
+        {
+          "time_offset": 0.90,
+          "character": "kevin",
+          "pose": "celebrate",
+          "expression": "laugh",
+          "cue": "pop_jump"
+        },
+        {
+          "time_offset": 0.95,
+          "character": "leo",
+          "pose": "hands_on_head",
+          "expression": "cry",
+          "cue": "shake"
+        }
+      ],
+      "sfx": [
+        { "name": "button_click", "time_offset": 0.25, "volume": 0.72 },
+        { "name": "button_click", "time_offset": 0.38, "volume": 0.68 },
+        { "name": "cash_chime", "time_offset": 0.95, "volume": 0.48 },
+        { "name": "boing", "time_offset": 1.40, "volume": 0.52 }
+      ]
+    },
+    {
+      "id": "shot_12",
+      "speaker": "narrator",
+      "line": "And that's how three legends owed ten million dollars.",
+      "duration_sec": 2.3,
+      "camera": "shock_freeze",
+      "characters": {
+        "kevin": {
+          "position": [-1.22, 0.18, 0.0],
+          "rotation_z": 0.08,
+          "pose": "celebrate",
+          "expression": "dumb"
+        },
+        "leo": {
+          "position": [0.0, -0.12, 0.0],
+          "rotation_z": 0.0,
+          "pose": "hands_on_head",
+          "expression": "cry"
+        },
+        "max": {
+          "position": [1.22, 0.18, 0.0],
+          "rotation_z": -0.08,
+          "pose": "shock_arms_up",
+          "expression": "shock"
+        }
+      },
+      "action_cues": [],
+      "sfx": [
+        { "name": "alarm_buzz", "time_offset": 0.12, "volume": 0.30 }
+      ]
+    }
+  ],
+  "ending_effect": {
+    "type": "grayscale_shock_collage",
+    "shot_id": "shot_12",
+    "contrast": 1.38,
+    "vignette": 0.66,
+    "shake_px": 14,
+    "reaction_cards": [
+      {
+        "character": "leo",
+        "expression": "cry",
+        "position": [0.21, 0.30],
+        "scale": 0.30,
+        "tilt_deg": -9.0,
+        "appear_offset_sec": 0.14
+      },
+      {
+        "character": "max",
+        "expression": "mindblown",
+        "position": [0.79, 0.32],
+        "scale": 0.30,
+        "tilt_deg": 8.0,
+        "appear_offset_sec": 0.36
+      },
+      {
+        "character": "kevin",
+        "expression": "dumb",
+        "position": [0.50, 0.54],
+        "scale": 0.32,
+        "tilt_deg": -4.0,
+        "appear_offset_sec": 0.58
+      }
+    ],
+    "sfx": [
+      { "name": "record_scratch", "time_offset": 0.0, "volume": 0.9 },
+      { "name": "vine_boom", "time_offset": 0.08, "volume": 1.0 }
+    ]
+  }
+}
