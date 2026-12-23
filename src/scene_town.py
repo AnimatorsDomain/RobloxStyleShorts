@@ -481,6 +481,19 @@ def _build_street_sign(x: float, y: float, sign_dir: Path, col: bpy.types.Collec
     )
 
 
+def _build_red_button_pedestal(x: float, y: float, col: bpy.types.Collection) -> None:
+    ped_mat = make_plastic_material("Btn_Pedestal", (0.86, 0.88, 0.92), roughness=0.38)
+    trim_mat = make_plastic_material("Btn_Trim", (0.18, 0.20, 0.24), roughness=0.36)
+    red_mat = make_plastic_material("Btn_Red", (0.96, 0.12, 0.12), roughness=0.18, specular=0.85)
+    yellow_mat = make_plastic_material("Btn_Hazard", (0.98, 0.80, 0.10), roughness=0.40)
+
+    _box("Button_Base", (0.56, 0.56, 0.12), (x, y, 0.06), trim_mat, col, bevel=0.02)
+    _box("Button_Stand", (0.40, 0.40, 0.72), (x, y, 0.46), ped_mat, col, bevel=0.03)
+    _box("Button_Top", (0.48, 0.48, 0.10), (x, y, 0.86), yellow_mat, col, bevel=0.02)
+    _cylinder("Button_Ring", 0.19, 0.08, (x, y, 0.93), trim_mat, col, verts=24)
+    _cylinder("Button_Cap", 0.145, 0.11, (x, y, 0.98), red_mat, col, verts=24)
+
+
 def _build_tree(name: str, x: float, y: float, scale: float, col: bpy.types.Collection) -> None:
     bark_mat = make_plastic_material("Tree_Bark", (0.44, 0.27, 0.13), roughness=0.65)
     leaf_a = make_plastic_material("Tree_LeafA", (0.20, 0.66, 0.24), roughness=0.52)
@@ -536,10 +549,11 @@ def build_town_set(
     # Park grass strip behind sidewalk
     _box("Grass_Strip", (30.0, 9.5, 0.20), (0.0, 8.05, -0.10), grass_mat, col, bevel=0.0)
 
-    # Foreground/midground props framed for 9:16 vertical Shots
-    _build_bench(0.0, 1.95, col)
-    _build_lamppost(-1.90, 1.25, col)
-    _build_street_sign(1.92, 1.35, assets_dir / "signs", col)
+    # Foreground/midground props framed for 9:16 vertical 3-character Shots
+    _build_bench(0.0, 2.05, col)
+    _build_lamppost(-2.22, 1.35, col)
+    _build_street_sign(2.18, 1.38, assets_dir / "signs", col)
+    _build_red_button_pedestal(-1.76, 0.35, col)
 
     # Stylized trees behind sidewalk
     _build_tree("Tree_Left", -3.05, 4.10, 1.05, col)

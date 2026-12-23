@@ -307,11 +307,12 @@ def _add_stylized_hair(
     hair_mat: bpy.types.Material,
     head_pivot: bpy.types.Object,
     collection: bpy.types.Collection,
+    cap_mat: Optional[bpy.types.Material] = None,
 ) -> None:
-    """Build simple blocky Roblox-inspired hair caps from beveled boxes."""
+    """Build simple blocky Roblox-inspired hair caps and optional goofy cap from beveled boxes."""
     top_z = head_height - 0.06
     if outfit == "hoodie":
-        # Swept-up spiky quiff silhouette for Jake
+        # Neat swept-up quiff silhouette for Leo (the normal straight man)
         _create_beveled_box(
             f"{prefix}_HairCap",
             size=(head_radius * 2.12, head_radius * 2.08, 0.16),
@@ -343,8 +344,55 @@ def _add_stylized_hair(
             segments=3,
             rotation=(math.radians(-16.0), math.radians(-10.0), 0.0),
         )
+    elif outfit == "tshirt_cap" and cap_mat is not None:
+        # Goofy tufts peeking out + slightly tilted backwards baseball cap for Kevin (the dimwit)
+        _create_beveled_box(
+            f"{prefix}_HairRim",
+            size=(head_radius * 2.08, head_radius * 2.02, 0.13),
+            offset=(0.0, 0.03, top_z + 0.01),
+            mat=hair_mat,
+            parent=head_pivot,
+            collection=collection,
+            bevel=0.035,
+            segments=2,
+        )
+        _create_beveled_box(
+            f"{prefix}_CapCrown",
+            size=(head_radius * 2.22, head_radius * 2.20, 0.20),
+            offset=(0.0, 0.01, top_z + 0.09),
+            mat=cap_mat,
+            parent=head_pivot,
+            collection=collection,
+            bevel=0.06,
+            segments=3,
+            rotation=(math.radians(-6.0), math.radians(5.0), 0.0),
+        )
+        # Sideways/backwards visor brim sticking out playfully to the right/back
+        _create_beveled_box(
+            f"{prefix}_CapVisor",
+            size=(0.38, 0.28, 0.055),
+            offset=(0.24, 0.18, top_z + 0.04),
+            mat=cap_mat,
+            parent=head_pivot,
+            collection=collection,
+            bevel=0.02,
+            segments=2,
+            rotation=(math.radians(-8.0), math.radians(10.0), math.radians(-42.0)),
+        )
+        _create_cylinder_part(
+            f"{prefix}_CapButton",
+            radius=0.045,
+            depth=0.04,
+            offset=(0.0, 0.01, top_z + 0.20),
+            mat=cap_mat,
+            parent=head_pivot,
+            collection=collection,
+            verts=14,
+            bevel=0.01,
+            bevel_segments=2,
+        )
     else:
-        # Neat side-parted blocky hair silhouette for Sam
+        # Neat side-parted blocky hair silhouette for Max (a little bit dumb)
         _create_beveled_box(
             f"{prefix}_HairCap",
             size=(head_radius * 2.14, head_radius * 2.08, 0.15),
@@ -393,6 +441,7 @@ def build_r6_character(
     skin_rgb = tuple(config.get("skin_color", (0.97, 0.80, 0.55)))
     hair_rgb = tuple(config.get("hair_color", (0.20, 0.12, 0.06)))
     shoe_rgb = tuple(config.get("shoe_color", (0.92, 0.92, 0.95)))
+    cap_rgb = tuple(config.get("cap_color", (0.92, 0.16, 0.16)))
 
     col = bpy.data.collections.new(f"Char_{display}")
     parent_collection.children.link(col)
@@ -403,6 +452,7 @@ def build_r6_character(
     skin_mat = make_plastic_material(f"{char_id}_SkinMat", skin_rgb, roughness=0.30)
     hair_mat = make_plastic_material(f"{char_id}_HairMat", hair_rgb, roughness=0.36)
     shoe_mat = make_plastic_material(f"{char_id}_ShoeMat", shoe_rgb, roughness=0.35)
+    cap_mat = make_plastic_material(f"{char_id}_CapMat", cap_rgb, roughness=0.32) if outfit == "tshirt_cap" else None
     string_mat = make_plastic_material(f"{char_id}_StringMat", (0.96, 0.96, 0.98), roughness=0.50)
 
     # Classic R6 proportions scaled at 1 stud = 0.40m (character ~2.08m tall)
@@ -580,7 +630,7 @@ def build_r6_character(
         bevel=0.085,
         bevel_segments=6,
     )
-    _add_stylized_hair(char_id, outfit, head_r, head_h + 0.01, hair_mat, head_pivot, col)
+    _add_stylized_hair(char_id, outfit, head_r, head_h + 0.01, hair_mat, head_pivot, col, cap_mat=cap_mat)
 
     # Swappable transparent face decals wrapped cleanly onto front (-Y) of head
     face_decals: Dict[str, bpy.types.Object] = {}

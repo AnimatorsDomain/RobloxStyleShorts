@@ -70,6 +70,11 @@ def _parse_args(argv: List[str]) -> argparse.Namespace:
         action="store_true",
         help="Force Cycles CPU rendering instead of auto-detecting GPU.",
     )
+    parser.add_argument(
+        "--no-post",
+        action="store_true",
+        help="Skip grayscale shock-ending overlay inside Blender (useful before running python3 src/post_effects.py with Pillow).",
+    )
     return parser.parse_args(argv)
 
 
@@ -91,6 +96,7 @@ def main() -> None:
         end_frame=args.end_frame,
         save_blend=args.save_blend,
         prefer_gpu=not args.cpu,
+        apply_post=not args.no_post,
     )
 
 

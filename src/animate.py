@@ -86,6 +86,33 @@ POSE_PRESETS: Dict[str, Dict[str, Tuple[float, float, float]]] = {
         "leg_r": (0.0, 2.0, 0.0),
         "leg_l": (0.0, -2.0, 0.0),
     },
+    "think": {
+        "torso": (-4.0, -3.0, 0.0),
+        "head": (6.0, -10.0, 0.0),
+        # Right hand raised up and inward under chin; left arm hangs relaxed.
+        "arm_r": (-108.0, 32.0, 0.0),
+        "arm_l": (-10.0, -14.0, 0.0),
+        "leg_r": (0.0, 2.0, 0.0),
+        "leg_l": (0.0, -2.0, 0.0),
+    },
+    "hands_on_head": {
+        "torso": (4.0, 0.0, 0.0),
+        "head": (-6.0, 0.0, 0.0),
+        # Raised arms (Rx < -90 flips Z+) angled inward to clutch temples in disbelief.
+        "arm_r": (-146.0, 24.0, 0.0),
+        "arm_l": (-146.0, -24.0, 0.0),
+        "leg_r": (-4.0, 4.0, 0.0),
+        "leg_l": (-4.0, -4.0, 0.0),
+    },
+    "celebrate": {
+        "torso": (6.0, 0.0, 0.0),
+        "head": (10.0, 0.0, 0.0),
+        # Both arms flung high & wide outward in goofy triumph.
+        "arm_r": (-162.0, -32.0, 0.0),
+        "arm_l": (-162.0, 32.0, 0.0),
+        "leg_r": (-8.0, 6.0, 0.0),
+        "leg_l": (6.0, -6.0, 0.0),
+    },
 }
 
 BASE_TORSO_Z = 0.80
@@ -168,31 +195,39 @@ def _get_shot_camera_keys(
 ]:
     """Return ((start_pos, start_target, start_lens), (end_pos, end_target, end_lens), is_smooth)."""
     preset = str(shot.get("camera", "wide")).lower()
-    target_char = str(shot.get("camera_target") or shot.get("speaker") or "jake").lower()
+    target_char = str(shot.get("camera_target") or shot.get("speaker") or "leo").lower()
 
-    if preset == "wide":
-        start = ((0.0, -6.55, 1.88), (0.0, 0.35, 1.98), 31.0)
+    if preset in ("wide", "trio_wide"):
+        # Frame all 3 characters (-1.18..+1.18) plus the red button pedestal (-1.76) in 9:16 vertical.
+        xs = [p[0] for p in char_positions.values()] or [0.0]
+        span = max(xs) - min(xs)
+        if span >= 1.9:
+            start = ((0.0, -7.70, 1.95), (-0.08, 0.35, 1.98), 26.0)
+        else:
+            start = ((0.0, -6.55, 1.88), (0.0, 0.35, 1.98), 31.0)
         return start, start, False
 
-    if preset == "closeup_jake":
-        jx, jy, jz = char_positions.get("jake", (-0.86, 0.0, 0.0))
-        start = ((jx + 0.32, jy - 3.05, jz + 1.56), (jx + 0.02, jy, jz + 1.58), 48.0)
-        return start, start, False
+    if preset == "shock_freeze":
+        start = ((0.0, -6.45, 1.80), (0.0, 0.15, 1.84), 28.0)
+        end = ((0.0, -6.10, 1.84), (0.0, 0.15, 1.86), 30.0)
+        return start, end, True
 
-    if preset == "closeup_sam":
-        sx, sy, sz = char_positions.get("sam", (0.86, 0.0, 0.0))
-        start = ((sx - 0.32, sy - 3.05, sz + 1.56), (sx - 0.02, sy, sz + 1.58), 48.0)
+    if preset.startswith("closeup_"):
+        cid = preset.split("closeup_", 1)[1]
+        cx, cy, cz = char_positions.get(cid, (0.0, 0.0, 0.0))
+        side_nudge = 0.28 if cx < -0.15 else (-0.28 if cx > 0.15 else 0.14)
+        start = ((cx + side_nudge, cy - 3.08, cz + 1.56), (cx, cy, cz + 1.58), 47.0)
         return start, start, False
 
     if preset == "dramatic_zoom":
         tx, ty, tz = char_positions.get(target_char, (0.0, 0.0, 0.0))
-        side_offset = 0.22 if tx < 0 else (-0.22 if tx > 0 else 0.0)
+        side_offset = 0.22 if tx < -0.1 else (-0.22 if tx > 0.1 else 0.10)
         start = ((tx + side_offset, ty - 3.35, tz + 1.58), (tx, ty, tz + 1.58), 42.0)
         end = ((tx + side_offset * 0.30, ty - 2.48, tz + 1.76), (tx, ty, tz + 1.78), 58.0)
         return start, end, True
 
-    # Default fallback matches wide preset
-    start = ((0.0, -6.55, 1.88), (0.0, 0.35, 1.98), 31.0)
+    # Default fallback matches trio wide preset
+    start = ((0.0, -7.70, 1.95), (-0.08, 0.35, 1.98), 26.0)
     return start, start, False
 
 
@@ -804,6 +839,115 @@ def _write_contact_sheet(
 # ---------------------------------------------------------------------------
 
 
+def _render_reaction_cutouts(
+    scene: bpy.types.Scene,
+    rigs: Mapping[str, R6Character],
+    effect: Mapping[str, Any],
+    town_col: bpy.types.Collection,
+    reactions_dir: Path,
+    samples: int = 12,
+) -> Dict[str, Path]:
+    """Render transparent RGBA portrait cutouts for each reaction card in ending_effect."""
+    cards = list(effect.get("reaction_cards", []))
+    if not cards:
+        return {}
+
+    reactions_dir.mkdir(parents=True, exist_ok=True)
+    orig_cam = scene.camera
+    orig_rx, orig_ry = scene.render.resolution_x, scene.render.resolution_y
+    orig_fmt = scene.render.image_settings.file_format
+    orig_mode = scene.render.image_settings.color_mode
+    orig_transp = scene.render.film_transparent
+    orig_samples = scene.cycles.samples
+    orig_frame = scene.frame_current
+
+    # Snapshot non-light town objects before mutating hide_render (avoids RNA iteration quirks in Blender 5.x).
+    town_non_lights = [obj for obj in town_col.all_objects if obj is not None and obj.type != "LIGHT"]
+    orig_town_mesh_hides = {obj.name: obj.hide_render for obj in town_non_lights}
+    orig_col_hides = {cid: rig.collection.hide_render for cid, rig in rigs.items()}
+    orig_decal_hides = {
+        (cid, ename): dec.hide_render
+        for cid, rig in rigs.items()
+        for ename, dec in rig.face_decals.items()
+    }
+
+    start_f = int(effect.get("start_frame", orig_frame))
+    scene.frame_set(start_f)
+    bpy.context.view_layer.update()
+
+    # Dedicated square portrait camera
+    rc_data = bpy.data.cameras.new("ReactionCam")
+    rc_data.sensor_fit = "VERTICAL"
+    rc_data.sensor_height = 36.0
+    rc_data.lens = 58.0
+    rc_obj = bpy.data.objects.new("ReactionCam", rc_data)
+    scene.collection.objects.link(rc_obj)
+
+    scene.camera = rc_obj
+    scene.render.resolution_x = 480
+    scene.render.resolution_y = 480
+    scene.render.film_transparent = True
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.cycles.samples = max(8, min(16, int(samples)))
+
+    for obj in town_non_lights:
+        obj.hide_render = True
+    reaction_map: Dict[str, Path] = {}
+
+    for card in cards:
+        cid = str(card.get("character", "")).lower()
+        expr = str(card.get("expression", "shock")).lower()
+        key = f"{cid}_{expr}"
+        if cid not in rigs or key in reaction_map:
+            continue
+        rig = rigs[cid]
+
+        for other_id, other_rig in rigs.items():
+            other_rig.collection.hide_render = other_id != cid
+
+        # Temporarily force requested expression without modifying timeline keyframes
+        target_expr = expr if expr in rig.face_decals else next(iter(rig.face_decals))
+        for ename, dec in rig.face_decals.items():
+            dec.hide_render = ename != target_expr
+
+        # Aim straight toward the character's head along their facing direction (-Y rotated by root Z)
+        head_world = rig.head_pivot.matrix_world.translation
+        root_rot_z = rig.root.rotation_euler.z
+        fwd = Vector((math.sin(root_rot_z), -math.cos(root_rot_z), 0.0))
+        target_pt = Vector((head_world.x, head_world.y, head_world.z + 0.16))
+        cam_pt = target_pt + fwd * 1.92
+        rc_obj.location = cam_pt
+        rc_obj.rotation_euler = _look_at_euler(tuple(cam_pt), tuple(target_pt))
+
+        out_png = reactions_dir / f"{key}.png"
+        scene.render.filepath = str(out_png.resolve())
+        bpy.ops.render.render(write_still=True)
+        reaction_map[key] = out_png
+        print(f"[reaction] Rendered cutout {key} -> {out_png}")
+
+    # Restore scene state cleanly
+    for obj in town_non_lights:
+        if obj.name in orig_town_mesh_hides:
+            obj.hide_render = orig_town_mesh_hides[obj.name]
+    for cid, h in orig_col_hides.items():
+        rigs[cid].collection.hide_render = h
+    for (cid, ename), h in orig_decal_hides.items():
+        rigs[cid].face_decals[ename].hide_render = h
+
+    scene.camera = orig_cam
+    bpy.data.objects.remove(rc_obj, do_unlink=True)
+    bpy.data.cameras.remove(rc_data, do_unlink=True)
+    scene.render.resolution_x = orig_rx
+    scene.render.resolution_y = orig_ry
+    scene.render.image_settings.file_format = orig_fmt
+    scene.render.image_settings.color_mode = orig_mode
+    scene.render.film_transparent = orig_transp
+    scene.cycles.samples = orig_samples
+    scene.frame_set(orig_frame)
+    return reaction_map
+
+
 def run_pipeline(
     repo_root: Path,
     shot_list_path: Path,
@@ -813,17 +957,19 @@ def run_pipeline(
     end_frame: Optional[int] = None,
     save_blend: Optional[Path] = None,
     prefer_gpu: bool = True,
+    apply_post: bool = True,
 ) -> None:
     """Build scene, animate from shot_list.json, and execute preview or render."""
     shot_list = json.loads(Path(shot_list_path).read_text(encoding="utf-8"))
     fps = int(shot_list.get("fps", 24))
     res_x, res_y = shot_list.get("resolution", [1080, 1920])
+    ending_effect = shot_list.get("ending_effect")
 
     # Reset cleanly to an empty Blender scene
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
 
-    # Collect expression decals referenced in shot_list (+ default 5 expressions)
+    # Collect expression decals referenced in shot_list (+ all 12 built-ins)
     needed_exprs = set(DEFAULT_EXPRESSIONS)
     for shot in shot_list.get("shots", []):
         for state in shot.get("characters", {}).values():
@@ -832,12 +978,16 @@ def run_pipeline(
         for cue in shot.get("action_cues", []):
             if "expression" in cue:
                 needed_exprs.add(str(cue["expression"]).lower())
+    if ending_effect:
+        for card in ending_effect.get("reaction_cards", []):
+            if "expression" in card:
+                needed_exprs.add(str(card["expression"]).lower())
 
     assets_dir = repo_root / "assets"
     expr_paths = ensure_expressions(assets_dir / "expressions", names=sorted(needed_exprs))
 
     # Build town set & characters
-    build_town_set(scene, assets_dir=assets_dir)
+    town_col = build_town_set(scene, assets_dir=assets_dir)
     chars_col = bpy.data.collections.new("Characters")
     scene.collection.children.link(chars_col)
 
@@ -861,9 +1011,18 @@ def run_pipeline(
         info = configure_render(scene, width=540, height=960, samples=preview_samples, fps=fps, prefer_gpu=prefer_gpu)
         print(f"[info] Preview mode: Cycles {info['device']} | denoiser={info['denoiser']} | {info['samples']} spp")
 
+        reaction_map: Dict[str, Path] = {}
+        if ending_effect and ending_effect.get("type") == "grayscale_shock_collage":
+            reaction_map = _render_reaction_cutouts(
+                scene, rigs, ending_effect, town_col, outputs_dir / "reactions", samples=min(12, preview_samples)
+            )
+
         tile_dir = outputs_dir / "preview_frames"
         tile_dir.mkdir(parents=True, exist_ok=True)
         tile_paths: List[Tuple[Path, Mapping[str, Any]]] = []
+
+        eff_start = int(ending_effect.get("start_frame", 10**9)) if ending_effect else 10**9
+        eff_end = int(ending_effect.get("end_frame", -1)) if ending_effect else -1
 
         for entry in preview_entries:
             shot_id = int(entry["id"])
@@ -872,11 +1031,26 @@ def run_pipeline(
             scene.frame_set(frame)
             scene.render.filepath = str(out_png.resolve())
             bpy.ops.render.render(write_still=True)
+
+            if apply_post and ending_effect and eff_start <= frame <= eff_end:
+                from .post_effects import apply_ending_effect_to_frame
+
+                total_rel = max(1, eff_end - eff_start + 1)
+                apply_ending_effect_to_frame(
+                    frame_path=out_png,
+                    output_path=out_png,
+                    effect=ending_effect,
+                    reaction_map=reaction_map,
+                    rel_frame=max(0, total_rel // 2),
+                    total_rel_frames=total_rel,
+                )
+
             tile_paths.append((out_png, entry))
             print(f"[preview] Rendered shot {shot_id:02d} (frame {frame}) -> {out_png}")
 
+        cols = 4 if len(tile_paths) >= 12 else 5
         sheet_path = outputs_dir / "preview_contact_sheet.png"
-        _write_contact_sheet(tile_paths, sheet_path, tile_w=540, tile_h=960, cols=5)
+        _write_contact_sheet(tile_paths, sheet_path, tile_w=540, tile_h=960, cols=cols)
         print(f"[done] Contact sheet saved: {sheet_path}")
         return
 
@@ -885,6 +1059,12 @@ def run_pipeline(
         info = configure_render(scene, width=int(res_x), height=int(res_y), samples=render_samples, fps=fps, prefer_gpu=prefer_gpu)
         print(f"[info] Render mode: Cycles {info['device']} | denoiser={info['denoiser']} | {info['samples']} spp | {res_x}x{res_y} @ {fps}fps")
 
+        reaction_map = {}
+        if ending_effect and ending_effect.get("type") == "grayscale_shock_collage":
+            reaction_map = _render_reaction_cutouts(
+                scene, rigs, ending_effect, town_col, outputs_dir / "reactions", samples=16
+            )
+
         frames_dir = outputs_dir / "frames"
         frames_dir.mkdir(parents=True, exist_ok=True)
         scene.frame_start = 1 if start_frame is None else int(start_frame)
@@ -892,6 +1072,12 @@ def run_pipeline(
         scene.render.filepath = str((frames_dir / "frame_").resolve())
         bpy.ops.render.render(animation=True)
         print(f"[done] Rendered frames {scene.frame_start}..{scene.frame_end} -> {frames_dir}")
+
+        if apply_post and ending_effect and ending_effect.get("type") == "grayscale_shock_collage":
+            from .post_effects import apply_ending_to_sequence
+
+            applied = apply_ending_to_sequence(frames_dir, ending_effect, reaction_map)
+            print(f"[post] Applied grayscale shock collage to {applied} ending frames.")
         return
 
     raise ValueError(f"Unsupported mode '{mode}'. Choose 'preview' or 'render'.")
