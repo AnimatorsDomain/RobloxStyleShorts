@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.blend
+*.blend1
+*.blend2
+outputs/
+assets/expressions/
+assets/signs/
+.DS_Store

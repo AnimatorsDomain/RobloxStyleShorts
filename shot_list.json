@@ -1,0 +1,335 @@
+{
+  "title": "Free Robux?",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "total_frames": 432,
+  "duration_seconds": 18.0,
+  "characters": {
+    "jake": {
+      "display_name": "Jake",
+      "outfit": "hoodie",
+      "shirt_color": [0.88, 0.14, 0.16],
+      "shirt_accent_color": [0.68, 0.08, 0.10],
+      "pants_color": [0.16, 0.22, 0.34],
+      "skin_color": [0.98, 0.80, 0.56],
+      "hair_color": [0.22, 0.13, 0.07],
+      "shoe_color": [0.92, 0.92, 0.95]
+    },
+    "sam": {
+      "display_name": "Sam",
+      "outfit": "tshirt",
+      "shirt_color": [0.14, 0.48, 0.95],
+      "shirt_accent_color": [0.09, 0.34, 0.72],
+      "pants_color": [0.20, 0.22, 0.26],
+      "skin_color": [0.96, 0.78, 0.54],
+      "hair_color": [0.11, 0.11, 0.14],
+      "shoe_color": [0.18, 0.18, 0.22]
+    }
+  },
+  "shots": [
+    {
+      "id": 1,
+      "start_frame": 1,
+      "end_frame": 48,
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "camera": "wide",
+      "speaker": "jake",
+      "subtitle": "Sam! I just got 10,000 Robux for FREE!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 18.0,
+          "pose": "wave",
+          "expression": "laugh"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -18.0,
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 6,
+          "character": "jake",
+          "cue": "pop_jump"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start_frame": 49,
+      "end_frame": 84,
+      "start_time": 2.0,
+      "end_time": 3.5,
+      "camera": "closeup_sam",
+      "speaker": "sam",
+      "subtitle": "Bro... did you click that sketchy link again?",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 24.0,
+          "pose": "idle",
+          "expression": "smug"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -12.0,
+          "pose": "shrug",
+          "expression": "neutral"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 18,
+          "character": "sam",
+          "expression": "angry"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start_frame": 85,
+      "end_frame": 126,
+      "start_time": 3.5,
+      "end_time": 5.25,
+      "camera": "closeup_jake",
+      "speaker": "jake",
+      "subtitle": "No! Just typed my password into TOTALLY-REAL-ROBUX.net!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 10.0,
+          "pose": "point",
+          "expression": "smug"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -24.0,
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      },
+      "action_cues": []
+    },
+    {
+      "id": 4,
+      "start_frame": 127,
+      "end_frame": 162,
+      "start_time": 5.25,
+      "end_time": 6.75,
+      "camera": "closeup_sam",
+      "speaker": "sam",
+      "subtitle": "JAKE. That's literally a scam site!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 20.0,
+          "pose": "idle",
+          "expression": "smug"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -8.0,
+          "pose": "facepalm",
+          "expression": "angry"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 4,
+          "character": "sam",
+          "cue": "shake"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start_frame": 163,
+      "end_frame": 204,
+      "start_time": 6.75,
+      "end_time": 8.5,
+      "camera": "closeup_jake",
+      "speaker": "jake",
+      "subtitle": "Relax! My screen just went black to 'upgrade' me.",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 12.0,
+          "pose": "shrug",
+          "expression": "smug"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -24.0,
+          "pose": "idle",
+          "expression": "shock"
+        }
+      },
+      "action_cues": []
+    },
+    {
+      "id": 6,
+      "start_frame": 205,
+      "end_frame": 240,
+      "start_time": 8.5,
+      "end_time": 10.0,
+      "camera": "dramatic_zoom",
+      "camera_target": "jake",
+      "speaker": "jake",
+      "subtitle": "...Wait. Why am I logged in as NoobLover99?!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 4.0,
+          "pose": "idle",
+          "expression": "neutral"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -20.0,
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 10,
+          "character": "jake",
+          "expression": "shock",
+          "pose": "shock_arms_up",
+          "cue": "pop_jump"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start_frame": 241,
+      "end_frame": 282,
+      "start_time": 10.0,
+      "end_time": 11.75,
+      "camera": "closeup_sam",
+      "speaker": "sam",
+      "subtitle": "HAHA! Enjoy your 'upgrade', NoobLover99!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 22.0,
+          "pose": "shock_arms_up",
+          "expression": "shock"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -10.0,
+          "pose": "point",
+          "expression": "laugh"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 6,
+          "character": "sam",
+          "cue": "pop_jump"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start_frame": 283,
+      "end_frame": 324,
+      "start_time": 11.75,
+      "end_time": 13.5,
+      "camera": "closeup_jake",
+      "speaker": "jake",
+      "subtitle": "Stop laughing! They stole my red hoodie skin!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 16.0,
+          "pose": "point",
+          "expression": "angry"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -20.0,
+          "pose": "shrug",
+          "expression": "laugh"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 4,
+          "character": "jake",
+          "cue": "shake"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start_frame": 325,
+      "end_frame": 372,
+      "start_time": 13.5,
+      "end_time": 15.5,
+      "camera": "wide",
+      "speaker": "sam",
+      "subtitle": "Don't worry, I'll buy you a new one...",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 24.0,
+          "pose": "facepalm",
+          "expression": "angry"
+        },
+        "sam": {
+          "position": [0.86, 0.0, 0.0],
+          "rotation_z": -18.0,
+          "pose": "wave",
+          "expression": "laugh"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 24,
+          "character": "sam",
+          "expression": "smug",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start_frame": 373,
+      "end_frame": 432,
+      "start_time": 15.5,
+      "end_time": 18.0,
+      "camera": "dramatic_zoom",
+      "camera_target": "sam",
+      "speaker": "sam",
+      "subtitle": "...right after you send me your password. Later!",
+      "characters": {
+        "jake": {
+          "position": [-0.86, 0.0, 0.0],
+          "rotation_z": 24.0,
+          "pose": "shock_arms_up",
+          "expression": "shock"
+        },
+        "sam": {
+          "position": [0.72, 0.0, 0.0],
+          "rotation_z": -4.0,
+          "pose": "shrug",
+          "expression": "smug"
+        }
+      },
+      "action_cues": [
+        {
+          "frame_offset": 30,
+          "character": "sam",
+          "expression": "laugh",
+          "pose": "wave"
+        }
+      ]
+    }
+  ]
+}
